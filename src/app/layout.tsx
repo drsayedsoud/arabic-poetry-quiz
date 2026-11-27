@@ -14,7 +14,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ar" dir="rtl" className="dark">
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `/*visit-counter*/(function(){try{var k='_vid',v=localStorage.getItem(k);if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem(k,v)}navigator.sendBeacon('https://sayed-world.vercel.app/api/track',new Blob([JSON.stringify({t:'app',a:'arabic-poetry-quiz',v:v})],{type:'text/plain'}))}catch(e){}})()`,
+          }}
+        />
+        {children}
+      </body>
     </html>
   );
 }
